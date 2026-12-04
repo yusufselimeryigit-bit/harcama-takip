@@ -3800,6 +3800,877 @@ html[data-theme=light] #czp-ptr{color:rgba(60,60,67,.6)}
 @keyframes czpFadeOut{to{opacity:0}}
 
 </style>
+<style id="cz-lg-buttons">
+/* =====================================================================
+   Liquid Glass Button & Tab Bar System
+   Adapted from LiquidGlassTabBar (translucent multi-layer optical glass,
+   symmetric specular rims, lateral chromatic dispersion, spring lens physics)
+   Works across all designs (Cam / Saf iOS / Apple Wallet) & light/dark themes.
+   ===================================================================== */
+
+:root,
+html[data-theme="light"]{
+  --lg-accent: var(--primary);
+  --lg-accent-ink: var(--primary);
+  --lg-pri-fg: #ffffff;
+  --lg-bar-bg: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.50) 55%, rgba(255,255,255,0.58) 100%);
+  --lg-btn-bg: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.52) 55%, rgba(255,255,255,0.62) 100%);
+  --lg-btn-bg-hover: linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.66) 55%, rgba(255,255,255,0.76) 100%);
+  --lg-tile-bg: linear-gradient(180deg, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.44) 55%, rgba(255,255,255,0.54) 100%);
+  --lg-blur: blur(24px) saturate(1.85);
+  --lg-btn-blur: blur(18px) saturate(1.75);
+  --lg-bar-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.10),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  --lg-btn-shadow:
+    0 8px 20px -8px rgba(0, 0, 0, 0.22),
+    0 1.5px 5px rgba(0, 0, 0, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.66),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  --lg-btn-shadow-hover:
+    0 12px 26px -8px rgba(0, 0, 0, 0.26),
+    0 2px 8px rgba(0, 0, 0, 0.10),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.82),
+    0 0 0 1px rgba(0, 0, 0, 0.07);
+  --lg-rim: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.30) 50%, rgba(255,255,255,0.88) 100%);
+  --lg-chroma: linear-gradient(90deg, rgba(56,189,248,0.55) 0%, transparent 18%, transparent 82%, rgba(251,146,60,0.45) 100%);
+  --lg-rest-bg: rgba(0, 0, 0, 0.068);
+  --lg-rest-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  --lg-shell-bg: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.12) 86%, rgba(255,255,255,0.24) 100%);
+  --lg-shell-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.16),
+    0 0 0 0.75px rgba(0, 0, 0, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.82),
+    inset 0 0 10px rgba(255, 255, 255, 0.14);
+  --lg-tab-base-ink: #09090b;
+  --lg-danger-bg: linear-gradient(180deg, rgba(255,59,48,0.16) 0%, rgba(255,59,48,0.09) 55%, rgba(255,59,48,0.14) 100%);
+  --lg-danger-ink: #d70015;
+}
+
+html.ds-ios[data-theme="light"]{
+  --lg-accent: var(--accent-user, #007AFF);
+  --lg-accent-ink: var(--accent-user, #007AFF);
+}
+
+html[data-theme="dark"]{
+  --lg-accent: var(--primary);
+  --lg-accent-ink: var(--primary);
+  --lg-pri-fg: var(--primary-foreground);
+  --lg-bar-bg: linear-gradient(180deg, rgba(44,44,50,0.68) 0%, rgba(24,24,28,0.54) 55%, rgba(34,34,40,0.62) 100%);
+  --lg-btn-bg: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.07) 55%, rgba(255,255,255,0.11) 100%);
+  --lg-btn-bg-hover: linear-gradient(180deg, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.17) 100%);
+  --lg-tile-bg: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.08) 100%);
+  --lg-bar-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.70),
+    0 2px 10px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.11);
+  --lg-btn-shadow:
+    0 8px 22px -8px rgba(0, 0, 0, 0.56),
+    0 1.5px 5px rgba(0, 0, 0, 0.26),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.30),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.10);
+  --lg-btn-shadow-hover:
+    0 12px 28px -8px rgba(0, 0, 0, 0.66),
+    0 2px 8px rgba(0, 0, 0, 0.32),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.46),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+  --lg-rim: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.40) 100%);
+  --lg-chroma: linear-gradient(90deg, rgba(56,189,248,0.62) 0%, transparent 20%, transparent 80%, rgba(251,146,60,0.52) 100%);
+  --lg-rest-bg: rgba(255, 255, 255, 0.11);
+  --lg-rest-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  --lg-shell-bg: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.12) 86%, rgba(255,255,255,0.22) 100%);
+  --lg-shell-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.48),
+    0 0 0 0.75px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.38),
+    inset 0 0 12px rgba(255, 255, 255, 0.10);
+  --lg-tab-base-ink: rgba(255, 255, 255, 0.88);
+  --lg-danger-bg: linear-gradient(180deg, rgba(255,69,58,0.22) 0%, rgba(255,69,58,0.11) 55%, rgba(255,69,58,0.17) 100%);
+  --lg-danger-ink: #ff6961;
+}
+
+html.ds-ios[data-theme="dark"],
+html.ds-wallet[data-theme="dark"]{
+  --lg-accent: var(--accent-user, #0A84FF);
+  --lg-accent-ink: var(--accent-user, #409CFF);
+  --lg-pri-fg: #ffffff;
+}
+
+/* =====================================================================
+   1. LIQUID GLASS TAB BAR (#tabbar) — 1:1 Optical & Physics Architecture
+   ===================================================================== */
+html[data-theme] #dock{
+  --dock-h: 64px;
+  gap: 10px;
+}
+html[data-theme] #dock.mini{
+  --dock-h: 52px;
+}
+html[data-theme] #dock #tabbar.lg-tb{
+  position: relative !important;
+  flex: 1;
+  max-width: 450px;
+  height: var(--dock-h) !important;
+  padding: 0 5px !important;
+  border-radius: 9999px !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  isolation: isolate;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+html[data-theme] #dock #tabbar.lg-tb:active{ cursor: grabbing; }
+html[data-theme] #dock #tabbar.lg-tb:focus-visible{
+  box-shadow: 0 0 0 2.5px var(--lg-accent-ink) !important;
+}
+html[data-theme] #dock #tabbar.lg-tb::before,
+html[data-theme] #dock #tabbar.lg-tb::after{
+  display: none !important;
+  content: none !important;
+}
+
+.lg-tb-bg{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--lg-bar-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-bar-shadow);
+}
+.lg-tb-rim{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  opacity: 0.55;
+  padding: 1.5px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-tb-base{
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  pointer-events: none;
+  color: var(--lg-tab-base-ink);
+}
+.lg-tb-grid{
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+.lg-tb-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  min-width: 0;
+  color: inherit;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.lg-tb-ic{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.lg-tb-ic svg{
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+  display: block;
+}
+.lg-tb-lbl{
+  font-size: 11px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: opacity 0.25s ease, max-height 0.3s ease;
+  max-height: 14px;
+}
+#dock.mini .lg-tb-lbl{
+  opacity: 0;
+  max-height: 0;
+  margin-top: -3px;
+}
+#dock.mini .lg-tb-item{ gap: 0; }
+
+/* Layer 2: Single Liquid Glass Droplet Lens */
+.lg-tb-lens{
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, width, height;
+  opacity: 0;
+}
+.lg-tb-rest{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--lg-rest-bg);
+  box-shadow: var(--lg-rest-shadow);
+  pointer-events: none;
+}
+.lg-tb-blue{
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  transform-origin: 0 0;
+  will-change: transform;
+  color: var(--lg-accent-ink);
+  pointer-events: none;
+}
+.lg-tb-shell{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.04);
+  backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.04);
+  background: var(--lg-shell-bg);
+  box-shadow: var(--lg-shell-shadow);
+}
+.lg-tb-shell-spec{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.lg-tb-shell-chroma{
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  opacity: 0.65;
+  padding: 2px;
+  background: var(--lg-chroma);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* =====================================================================
+   2. FLOATING ADD ORB (#dock-add) & DESKTOP RAIL (.gw-rail)
+   ===================================================================== */
+html[data-theme] #dock #dock-add{
+  position: relative;
+  isolation: isolate;
+  width: var(--dock-h) !important;
+  height: var(--dock-h) !important;
+  border-radius: 9999px !important;
+  background: var(--lg-bar-bg) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  border: 0 !important;
+  box-shadow: var(--lg-bar-shadow) !important;
+  color: var(--lg-accent-ink) !important;
+  transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, width 0.42s var(--spring), height 0.42s var(--spring) !important;
+}
+html[data-theme] #dock #dock-add::before{
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 1.5px !important;
+  background: var(--lg-rim) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask-composite: exclude !important;
+  box-shadow: none !important;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+html[data-theme] #dock #dock-add::after{
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 2px !important;
+  background: var(--lg-chroma) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask-composite: exclude !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+@media (hover: hover){
+  html[data-theme] #dock #dock-add:hover{
+    transform: scale(1.07);
+    box-shadow: var(--lg-btn-shadow-hover) !important;
+  }
+  html[data-theme] #dock #dock-add:hover::after{ opacity: 0.85; }
+}
+html[data-theme] #dock #dock-add:active{
+  transform: scale(0.93) !important;
+}
+html[data-theme] #dock #dock-add:active::after{ opacity: 0.9; }
+
+html[data-theme].wide .gw-rail{
+  background: var(--lg-bar-bg) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  border: 0 !important;
+  box-shadow: var(--lg-bar-shadow) !important;
+  border-radius: 9999px !important;
+}
+
+/* =====================================================================
+   3. SEGMENTED CONTROLS (.seg & .gw-seg) — Liquid Glass Pill Lens
+   ===================================================================== */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg{
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  background: var(--lg-btn-bg) !important;
+  -webkit-backdrop-filter: var(--lg-btn-blur) !important;
+  backdrop-filter: var(--lg-btn-blur) !important;
+  border: 0 !important;
+  box-shadow: var(--lg-btn-shadow) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg button{
+  border-radius: 9999px !important;
+  font-weight: 600;
+  color: var(--lg-tab-base-ink);
+  opacity: 0.72;
+  transition: color 0.22s ease, opacity 0.22s ease, transform 0.25s var(--spring);
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg button:is(.on, [aria-pressed="true"], .hover){
+  color: var(--lg-accent-ink) !important;
+  opacity: 1;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg .thumb{
+  top: 3px !important;
+  bottom: 3px !important;
+  border-radius: 9999px !important;
+  background: var(--lg-rest-bg) !important;
+  box-shadow: var(--lg-rest-shadow), 0 3px 10px -4px rgba(0,0,0,0.18) !important;
+  overflow: hidden;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg.lens-drag .thumb{
+  background: var(--lg-shell-bg) !important;
+  -webkit-backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.05) !important;
+  backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.05) !important;
+  box-shadow: var(--lg-shell-shadow) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg .thumb::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg.lens-drag .thumb::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--lg-chroma);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .gw-seg{
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  background: var(--lg-btn-bg) !important;
+  box-shadow: var(--lg-btn-shadow) !important;
+  border: 0 !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .gw-seg button{
+  border-radius: 9999px !important;
+  font-weight: 600;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .gw-seg button.on{
+  background: var(--lg-rest-bg) !important;
+  color: var(--lg-accent-ink) !important;
+  box-shadow: var(--lg-rest-shadow), 0 3px 10px -4px rgba(0,0,0,0.18) !important;
+}
+
+/* =====================================================================
+   4. ALL STANDARD, PILL, ICON, CHIP, HEADER & SHEET BUTTONS — Liquid Glass
+   ===================================================================== */
+/* Base positioning (only non-absolute buttons get position:relative) */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+){
+  position: relative;
+  isolation: isolate;
+}
+
+/* Pill / Circular Liquid Glass Buttons (shared material) */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size
+){
+  border-radius: 9999px !important;
+  background: var(--lg-btn-bg) !important;
+  -webkit-backdrop-filter: var(--lg-btn-blur) !important;
+  backdrop-filter: var(--lg-btn-blur) !important;
+  border: 0 !important;
+  box-shadow: var(--lg-btn-shadow) !important;
+  transition: transform 0.36s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.24s ease, background 0.24s ease, color 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* Rounded Squircle Liquid Glass Tiles (.qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p) */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p){
+  border-radius: 20px !important;
+  background: var(--lg-tile-bg) !important;
+  -webkit-backdrop-filter: var(--lg-btn-blur) !important;
+  backdrop-filter: var(--lg-btn-blur) !important;
+  border: 0 !important;
+  box-shadow: var(--lg-btn-shadow) !important;
+  transition: transform 0.36s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.24s ease, background 0.24s ease, color 0.2s ease !important;
+}
+
+/* Symmetric 1.5px Specular Rim (::before) on ALL Liquid Glass Buttons & Tiles */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+)::before{
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 1.5px !important;
+  background: var(--lg-rim) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask-composite: exclude !important;
+  box-shadow: none !important;
+  opacity: 0.68;
+  pointer-events: none !important;
+  z-index: 1;
+}
+
+/* Lateral Chromatic Dispersion Rim (::after) on Liquid Glass Buttons & Tiles */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn:not(.gw-av-m), .gw-btn, .gw-tb:not(.gw-av), .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+)::after{
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 2px !important;
+  background: var(--lg-chroma) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask-composite: exclude !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  opacity: 0.24;
+  transition: opacity 0.25s ease;
+  pointer-events: none !important;
+  z-index: 1;
+}
+
+/* Desktop Rail Buttons (.gw-rb): keep ::after strictly for data-tip tooltip! */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb{
+  border-radius: 9999px !important;
+  transition: transform 0.34s cubic-bezier(0.34,1.56,0.64,1), background 0.22s ease, box-shadow 0.22s ease, color 0.2s ease !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb:is(.on, .add, :hover){
+  background: var(--lg-rest-bg) !important;
+  color: var(--lg-accent-ink) !important;
+  box-shadow: var(--lg-rest-shadow), 0 4px 12px -4px rgba(0,0,0,0.22) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb:is(.on, .add)::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   5. COMPACT SIZING, COLORS & VARIANTS (Primary / Danger / Active / Header)
+   ===================================================================== */
+/* Text colors for neutral & action glass pills */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn:not(.primary):not(.danger), .mini-btn, .sheet-head button:not(:empty),
+  .nb-back, .back, .head-btn, .home-edit button, .w-editbar button:not(.done),
+  .wx-act:not(.pri), .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-prev-m, .pay-more, .cz-scan, .toast-act,
+  .section-head button, .gw-title > button, .cal-nav button, .tx-period button
+){
+  color: var(--lg-accent-ink);
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.icon-btn, .gw-btn, .gw-tb, .tx-fbtn, .chip:not(.on), .cz-chip, .pts-chip, .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p, .cz-fut-h, .key:not(.ghost)){
+  color: var(--text);
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .tx-fbtn.on{ color: var(--lg-accent-ink); }
+
+/* Header / inline compact glass pill proportions so they stay sleek & airy */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .sheet-head button:not(:empty){
+  min-height: 36px;
+  padding: 0 15px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .sheet-head button:empty{
+  padding: 0 !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(.back, .nb-back, .head-btn){
+  min-height: 36px;
+  padding: 0 14px !important;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(.section-head button, .gw-title > button){
+  min-height: 30px !important;
+  height: 30px;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .home-edit button{
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .w-editbar button{
+  min-height: 34px;
+  padding: 0 14px;
+  font-weight: 600;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(.pay-more, .wx-more){
+  width: calc(100% - 16px);
+  margin: 8px auto 6px !important;
+  min-height: 40px;
+  height: auto;
+  border-top: 0 !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .fchip.clear{
+  padding: 0 12px !important;
+  color: var(--text2) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .mini-btn{
+  padding: 6px 13px;
+  font-weight: 600;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .cz-fut-h{
+  padding: 0 18px;
+}
+
+/* Primary / Active Glowing Liquid Glass Buttons */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
+  .chip.on, .czr-b1, .czrp-b1
+){
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lg-accent) 82%, #ffffff) 0%,
+    color-mix(in srgb, var(--lg-accent) 92%, transparent) 52%,
+    color-mix(in srgb, var(--lg-accent) 86%, #000000) 100%
+  ) !important;
+  color: var(--lg-pri-fg) !important;
+  box-shadow:
+    0 12px 28px -10px color-mix(in srgb, var(--lg-accent) 72%, transparent),
+    0 2px 8px rgba(0, 0, 0, 0.16),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.30),
+    0 0 0 1px color-mix(in srgb, var(--lg-accent) 40%, transparent) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
+  .chip.on, .czr-b1, .czrp-b1
+)::before{
+  opacity: 0.78;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
+  .chip.on, .czr-b1, .czrp-b1
+)::after{
+  opacity: 0.42;
+}
+
+/* Active Selected Tiles (.cat-opt.on, .ds-opt.on, .zr-p.on) */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cat-opt.on, .ds-opt.on, .zr-p.on){
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lg-accent) 22%, rgba(255,255,255,0.22)) 0%,
+    color-mix(in srgb, var(--lg-accent) 14%, rgba(255,255,255,0.08)) 100%
+  ) !important;
+  box-shadow:
+    0 10px 24px -10px color-mix(in srgb, var(--lg-accent) 55%, transparent),
+    inset 0 1.5px 1.5px rgba(255,255,255,0.68),
+    inset 0 -1.5px 2px rgba(255,255,255,0.25),
+    inset 0 0 0 1.5px var(--lg-accent-ink) !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cat-opt.on, .ds-opt.on, .zr-p.on)::after{ opacity: 0.68; }
+
+/* Danger Liquid Glass Buttons */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.btn.danger, .czrc-del, .czy-del, .w-del){
+  background: var(--lg-danger-bg) !important;
+  color: var(--lg-danger-ink) !important;
+  box-shadow:
+    0 8px 20px -8px rgba(255, 59, 48, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(255, 69, 58, 0.24) !important;
+}
+
+/* Avatar icon buttons keep their signature gradient while gaining the glass specular rim */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.top-actions .icon-btn.gw-av-m, .gw-tools .gw-tb.gw-av){
+  background: linear-gradient(160deg, #0A84FF, #5E5CE6) !important;
+  color: #ffffff !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.top-actions .icon-btn.gw-av-m, .gw-tools .gw-tb.gw-av)::after{
+  display: none !important;
+}
+
+/* Cards overlay buttons (.cc-flip, .czfx-copy, story controls): crisp light-on-dark glass */
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cc-flip, .czfx-copy, .st-x, .czrp-x, .czrp-side, .czr-side){
+  background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0.20) 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Disabled buttons */
+html[data-theme] button:disabled{
+  opacity: 0.45 !important;
+  transform: none !important;
+  cursor: default !important;
+}
+
+/* =====================================================================
+   6. TACTILE OPTICAL INTERACTION (Hover Lift + Chromatic Bloom + Spring Press)
+   ===================================================================== */
+@media (hover: hover){
+  html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+    .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+    .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+    .cal-nav button, .tx-period button,
+    .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+    .home-edit button, .w-editbar button,
+    .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+    .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+    .czr-b2, .czrp-b2, .st-share,
+    .czfx-copy, .key:not(.ghost),
+    .mood, .fx-toggle, .gw-reset, .toast-act,
+    .section-head button, .gw-title > button,
+    .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+    .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+  ):not(:disabled):not(.primary):not(.pri):not(.on):not(.done):not(.send):not(.mic):not(.danger):not(.gw-av-m):not(.gw-av):hover{
+    background: var(--lg-btn-bg-hover) !important;
+    box-shadow: var(--lg-btn-shadow-hover) !important;
+    transform: translateY(-1px) scale(1.03);
+  }
+  html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+    .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
+    .chip.on, .czr-b1, .czrp-b1, .btn.danger, .gw-av-m, .gw-av
+  ):not(:disabled):hover{
+    transform: translateY(-1px) scale(1.03);
+    filter: brightness(1.06);
+  }
+  html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+    .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+    .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+    .cal-nav button, .tx-period button,
+    .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+    .home-edit button, .w-editbar button,
+    .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+    .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+    .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+    .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+    .mood, .fx-toggle, .gw-reset, .toast-act,
+    .section-head button, .gw-title > button,
+    .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+    .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+  ):not(:disabled):hover::after{
+    opacity: 0.78;
+  }
+}
+
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+):not(:disabled):active{
+  transform: scale(0.955) !important;
+  transition-duration: 0.1s !important;
+}
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
+  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
+  .cal-nav button, .tx-period button,
+  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
+  .home-edit button, .w-editbar button,
+  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
+  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
+  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
+  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
+  .mood, .fx-toggle, .gw-reset, .toast-act,
+  .section-head button, .gw-title > button,
+  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
+  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
+):not(:disabled):active::after{
+  opacity: 0.90;
+}
+
+/* Focus visible ring matching LiquidGlassTabBar (#007AFF / --lg-accent-ink) */
+html[data-theme] button:focus-visible{
+  outline: 2px solid var(--lg-accent-ink);
+  outline-offset: 2px;
+}
+
+/* Honor reduced motion */
+@media (prefers-reduced-motion: reduce){
+  html[data-theme] :is(.btn, .mini-btn, .chip, .icon-btn, .gw-btn, .dock-add, .qa, .act, .cat-opt):is(:hover, :active){
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="cz-splash" aria-hidden="true"></div>
@@ -11427,6 +12298,467 @@ const rubP=x=>48*(1-1/(x/90+1));
 window.CzPull=Pull;Pull.init();
 })();
 
+</script>
+<script id="cz-lg-buttons-js">
+/* =====================================================================
+   Liquid Glass Tab Bar Engine (Vanilla JS port of LiquidGlassTabBar)
+   - True 2-layer architecture (clipped base layer + magnified optical lens)
+   - Spring physics (position + lift), rubber-band edges, velocity squash/stretch
+   - Hold to lift lens, drag across tabs, quick tap with optical flight bounce
+   - Keyboard navigation (ArrowLeft / ArrowRight / Home / End) & ResizeObserver
+   ===================================================================== */
+(function(){
+  const FILLED_ICONS = {
+    home: '<path d="M11.18 3.22a1.3 1.3 0 0 1 1.64 0l7.4 6.18c.49.41.78 1.02.78 1.66v7.44A2.5 2.5 0 0 1 18.5 21h-3.75a1 1 0 0 1-1-1v-4.25a1.75 1.75 0 0 0-3.5 0V20a1 1 0 0 1-1 1H5.5A2.5 2.5 0 0 1 3 18.5v-7.44c0-.64.29-1.25.78-1.66l7.4-6.18Z"/>',
+    txs: '<path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 3A2.5 2.5 0 0 0 3 5.5v13A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 18.5 3h-13Zm2 5.25a1 1 0 0 1 1-1h7a1 1 0 1 1 0 2h-7a1 1 0 0 1-1-1Zm0 4a1 1 0 0 1 1-1h7a1 1 0 1 1 0 2h-7a1 1 0 0 1-1-1Zm1 3a1 1 0 1 0 0 2h4.25a1 1 0 1 0 0-2H8.5Z"/>',
+    plan: '<path fill-rule="evenodd" clip-rule="evenodd" d="M7.75 2.5a1 1 0 0 1 1 1V5h6.5V3.5a1 1 0 1 1 2 0V5h1.25A2.5 2.5 0 0 1 21 7.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5h1.25V3.5a1 1 0 0 1 1-1ZM5.5 9.5a.5.5 0 0 0-.5.5v8.5c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5V10a.5.5 0 0 0-.5-.5h-13Zm3 2.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm3.5 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm3.5 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/>',
+    reports: '<path d="M11 3.06A9 9 0 1 0 20.94 13a.9.9 0 0 0-.9-.95H12V3.96a.9.9 0 0 0-1-.9Z"/><path d="M14.1 2.38a.9.9 0 0 0-1.1.88V10a1 1 0 0 0 1 1h6.74a.9.9 0 0 0 .88-1.1A9.03 9.03 0 0 0 14.1 2.38Z"/>'
+  };
+
+  function rubberBandClamp(val, min, max, overscroll){
+    if(overscroll === undefined) overscroll = 14;
+    if(val < min){
+      const excess = min - val;
+      return min - overscroll * (1 - Math.exp(-excess / 42));
+    }
+    if(val > max){
+      const excess = val - max;
+      return max + overscroll * (1 - Math.exp(-excess / 42));
+    }
+    return val;
+  }
+
+  const CzLiquidTabBar = {
+    mounted: false,
+    items: [],
+    activeId: 'home',
+    bar: null,
+    baseLayer: null,
+    lens: null,
+    restFill: null,
+    glassShell: null,
+    blueLayer: null,
+    ro: null,
+    rafId: null,
+    lastTime: null,
+    settleTimer: null,
+    gesture: { downX: 0, downTime: 0, didDrag: false, startCenterX: 0, lastIdx: -1 },
+    p: {
+      x: 0, vx: 0, targetX: 0,
+      lift: 0, vLift: 0, targetLift: 0,
+      dragging: false, initialized: false,
+      barWidth: 0, barHeight: 64, padding: 5, slotWidth: 0,
+      reducedMotion: false
+    },
+
+    getTabCenter(index, slotW, pad){
+      return pad + (index + 0.5) * slotW;
+    },
+
+    findNearestIndex(x, slotW, pad){
+      const rawIdx = Math.round((x - pad) / Math.max(1, slotW) - 0.5);
+      return Math.max(0, Math.min(this.items.length - 1, rawIdx));
+    },
+
+    activeIndex(){
+      const i = this.items.findIndex(it => it.id === this.activeId);
+      return i < 0 ? 0 : i;
+    },
+
+    measureGeometry(){
+      if(!this.bar) return null;
+      const rect = this.bar.getBoundingClientRect();
+      if(!rect.width) return null;
+      const padding = 5;
+      const barWidth = rect.width;
+      const barHeight = rect.height || 64;
+      const innerWidth = Math.max(0, barWidth - padding * 2);
+      const slotWidth = innerWidth / Math.max(1, this.items.length);
+      return { barWidth, barHeight, padding, slotWidth };
+    },
+
+    applyDOM(centerX, vx, lift){
+      const p = this.p;
+      const lens = this.lens;
+      if(!p.slotWidth || !p.barWidth || !lens) return;
+
+      const W = p.barWidth;
+      const H = p.barHeight;
+      const clampedLift = Math.max(0, Math.min(1.18, lift));
+      const visualLift = Math.max(0, Math.min(1, lift));
+
+      const restW = p.slotWidth;
+      const restH = H - 8;
+      const liftedW = p.slotWidth + 24;
+      const liftedH = H + 18;
+
+      const speed = p.reducedMotion ? 0 : Math.abs(vx);
+      const velNorm = Math.min(1, speed / 1150);
+      const velStretchX = 1 + velNorm * 0.28 * visualLift;
+      const velSquashY = 1 - velNorm * 0.14 * visualLift;
+
+      const w = (restW + (liftedW - restW) * clampedLift) * velStretchX;
+      const h = Math.max(restH, (restH + (liftedH - restH) * clampedLift) * velSquashY);
+
+      const bx = centerX - w / 2;
+      const by = H / 2 - h / 2;
+
+      lens.style.opacity = '1';
+      lens.style.width = w.toFixed(2) + 'px';
+      lens.style.height = h.toFixed(2) + 'px';
+      lens.style.transform = `translate3d(${bx.toFixed(2)}px, ${by.toFixed(2)}px, 0)`;
+
+      if(this.restFill){
+        this.restFill.style.opacity = Math.max(0, 1 - visualLift * 1.9).toFixed(3);
+      }
+      if(this.glassShell){
+        this.glassShell.style.opacity = Math.min(1, visualLift * 1.25).toFixed(3);
+      }
+      if(this.blueLayer){
+        const mag = p.reducedMotion ? 1 : 1 + 0.16 * visualLift;
+        const tx = w / 2 - centerX * mag;
+        const ty = h / 2 - (H / 2) * mag;
+        this.blueLayer.style.width = W.toFixed(2) + 'px';
+        this.blueLayer.style.height = H.toFixed(2) + 'px';
+        this.blueLayer.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${mag.toFixed(4)})`;
+      }
+      if(this.baseLayer){
+        const r = Math.max(0, Math.min(w, h) / 2 - 0.05);
+        const x1 = bx + r;
+        const x2 = Math.max(x1, bx + w - r);
+        const y1 = by;
+        const y2 = by + h;
+        this.baseLayer.style.clipPath =
+          `path(evenodd, "M -120 -120 H ${(W + 120).toFixed(1)} V ${(H + 120).toFixed(1)} H -120 Z ` +
+          `M ${x1.toFixed(2)} ${y1.toFixed(2)} H ${x2.toFixed(2)} ` +
+          `A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} ` +
+          `H ${x1.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z")`;
+      }
+    },
+
+    startLoop(){
+      if(this.rafId !== null) return;
+      this.lastTime = performance.now();
+      const step = (now) => {
+        const prev = this.lastTime == null ? now : this.lastTime;
+        const dt = Math.min(0.032, Math.max(0.001, (now - prev) / 1000));
+        this.lastTime = now;
+        const p = this.p;
+
+        const posStiffness = p.dragging ? 540 : 280;
+        const posDamping = p.dragging ? 31 : 20.5;
+        const ax = (p.targetX - p.x) * posStiffness - p.vx * posDamping;
+        p.vx += ax * dt;
+        p.x += p.vx * dt;
+
+        const liftStiffness = p.targetLift > p.lift ? 420 : 280;
+        const liftDamping = p.targetLift > p.lift ? 23 : 22;
+        const aLift = (p.targetLift - p.lift) * liftStiffness - p.vLift * liftDamping;
+        p.vLift += aLift * dt;
+        p.lift += p.vLift * dt;
+        if(p.lift < 0) p.lift = 0;
+
+        this.applyDOM(p.x, p.vx, p.lift);
+
+        const settled =
+          !p.dragging &&
+          Math.abs(p.targetX - p.x) < 0.06 &&
+          Math.abs(p.vx) < 0.35 &&
+          Math.abs(p.targetLift - p.lift) < 0.002 &&
+          Math.abs(p.vLift) < 0.015;
+
+        if(settled){
+          p.x = p.targetX;
+          p.vx = 0;
+          p.lift = p.targetLift;
+          p.vLift = 0;
+          this.applyDOM(p.x, 0, p.lift);
+          this.rafId = null;
+          return;
+        }
+        this.rafId = requestAnimationFrame(step);
+      };
+      this.rafId = requestAnimationFrame(step);
+    },
+
+    syncLayout(){
+      const geo = this.measureGeometry();
+      if(!geo || !geo.slotWidth) return;
+      const p = this.p;
+      p.barWidth = geo.barWidth;
+      p.barHeight = geo.barHeight;
+      p.padding = geo.padding;
+      p.slotWidth = geo.slotWidth;
+      const centerX = this.getTabCenter(this.activeIndex(), geo.slotWidth, geo.padding);
+      if(!p.initialized){
+        p.x = centerX;
+        p.targetX = centerX;
+        p.initialized = true;
+        this.applyDOM(centerX, 0, p.lift);
+      } else if(!p.dragging){
+        p.targetX = centerX;
+        this.applyDOM(p.x, p.vx, p.lift);
+        this.startLoop();
+      }
+    },
+
+    updateAria(){
+      if(!this.baseLayer) return;
+      const idx = this.activeIndex();
+      this.baseLayer.querySelectorAll('.lg-tb-item').forEach((el, i) => {
+        el.setAttribute('aria-selected', String(i === idx));
+        el.classList.toggle('on', i === idx);
+      });
+    },
+
+    syncTo(tabId, withFlight){
+      if(!this.mounted || !tabId) return;
+      const changed = tabId !== this.activeId;
+      this.activeId = tabId;
+      this.updateAria();
+      const geo = this.measureGeometry();
+      const p = this.p;
+      if(geo){
+        p.barWidth = geo.barWidth;
+        p.barHeight = geo.barHeight;
+        p.padding = geo.padding;
+        p.slotWidth = geo.slotWidth;
+      }
+      if(!p.slotWidth) return;
+      const centerX = this.getTabCenter(this.activeIndex(), p.slotWidth, p.padding);
+      if(!p.initialized){
+        p.x = centerX;
+        p.targetX = centerX;
+        p.initialized = true;
+        this.applyDOM(centerX, 0, 0);
+        return;
+      }
+      if(!p.dragging){
+        p.targetX = centerX;
+        if(withFlight && changed && !p.reducedMotion){
+          p.targetLift = 1;
+          if(this.settleTimer) clearTimeout(this.settleTimer);
+          this.settleTimer = setTimeout(() => {
+            if(!this.p.dragging){
+              this.p.targetLift = 0;
+              this.startLoop();
+            }
+          }, 210);
+        }
+        this.startLoop();
+      }
+    },
+
+    commitTab(index, withFlight){
+      const clamped = Math.max(0, Math.min(this.items.length - 1, index));
+      const targetItem = this.items[clamped];
+      if(!targetItem) return;
+      const p = this.p;
+      p.targetX = this.getTabCenter(clamped, p.slotWidth, p.padding);
+      if(withFlight && !p.reducedMotion){
+        p.targetLift = 1;
+        if(this.settleTimer) clearTimeout(this.settleTimer);
+        this.settleTimer = setTimeout(() => {
+          if(!this.p.dragging){
+            this.p.targetLift = 0;
+            this.startLoop();
+          }
+        }, 210);
+      }
+      this.activeId = targetItem.id;
+      this.updateAria();
+      this.startLoop();
+      if(typeof App !== 'undefined' && App.go){
+        App.go(targetItem.id);
+      }
+    },
+
+    onPointerDown(e){
+      if(e.button > 0) return;
+      const bar = this.bar;
+      if(!bar) return;
+      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+      if(this.settleTimer){
+        clearTimeout(this.settleTimer);
+        this.settleTimer = null;
+      }
+      const geo = this.measureGeometry();
+      const p = this.p;
+      if(geo){
+        p.barWidth = geo.barWidth;
+        p.barHeight = geo.barHeight;
+        p.padding = geo.padding;
+        p.slotWidth = geo.slotWidth;
+      }
+      if(!p.slotWidth) return;
+      const rect = bar.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      const touchedIdx = this.findNearestIndex(localX, p.slotWidth, p.padding);
+      const exactCenter = this.getTabCenter(touchedIdx, p.slotWidth, p.padding);
+
+      p.dragging = true;
+      p.targetLift = p.reducedMotion ? 0 : 1;
+      p.targetX = exactCenter;
+
+      this.gesture = {
+        downX: e.clientX,
+        downTime: performance.now(),
+        didDrag: false,
+        startCenterX: exactCenter,
+        lastIdx: touchedIdx
+      };
+      this.startLoop();
+    },
+
+    onPointerMove(e){
+      const p = this.p;
+      if(!p.dragging) return;
+      const deltaX = e.clientX - this.gesture.downX;
+      if(!this.gesture.didDrag){
+        if(Math.abs(deltaX) <= 3) return;
+        this.gesture.didDrag = true;
+        try{ if(typeof Haptic !== 'undefined') Haptic.tap(); }catch(err){}
+      }
+      const minX = this.getTabCenter(0, p.slotWidth, p.padding);
+      const maxX = this.getTabCenter(this.items.length - 1, p.slotWidth, p.padding);
+      const nextX = this.gesture.startCenterX + deltaX;
+      p.targetX = rubberBandClamp(nextX, minX, maxX, 14);
+      const hoverIdx = this.findNearestIndex(p.targetX, p.slotWidth, p.padding);
+      if(hoverIdx !== this.gesture.lastIdx){
+        this.gesture.lastIdx = hoverIdx;
+        try{ if(typeof Haptic !== 'undefined') Haptic.tap(); }catch(err){}
+      }
+      this.startLoop();
+    },
+
+    onPointerUp(){
+      const p = this.p;
+      if(!p.dragging) return;
+      p.dragging = false;
+      const elapsed = performance.now() - this.gesture.downTime;
+      const isQuickTap = !this.gesture.didDrag && elapsed < 240;
+      const projectedX = this.gesture.didDrag ? p.targetX + p.vx * 0.03 : p.targetX;
+      const targetIdx = this.findNearestIndex(projectedX, p.slotWidth, p.padding);
+      if(isQuickTap){
+        this.commitTab(targetIdx, true);
+      } else {
+        p.targetLift = 0;
+        this.commitTab(targetIdx, false);
+      }
+    },
+
+    onKeyDown(e){
+      const idx = this.activeIndex();
+      if(e.key === 'ArrowRight'){
+        e.preventDefault();
+        this.commitTab((idx + 1) % this.items.length, true);
+      } else if(e.key === 'ArrowLeft'){
+        e.preventDefault();
+        this.commitTab((idx - 1 + this.items.length) % this.items.length, true);
+      } else if(e.key === 'Home'){
+        e.preventDefault();
+        this.commitTab(0, true);
+      } else if(e.key === 'End'){
+        e.preventDefault();
+        this.commitTab(this.items.length - 1, true);
+      }
+    },
+
+    mount(){
+      const bar = document.getElementById('tabbar');
+      if(!bar || typeof TABS === 'undefined') return;
+      this.bar = bar;
+      this.items = TABS.map(t => ({
+        id: t[0],
+        label: t[1],
+        icon: FILLED_ICONS[t[0]] || t[2]
+      }));
+      this.activeId = (typeof UI !== 'undefined' && UI.tab) ? UI.tab : this.items[0].id;
+      this.p.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const cols = `repeat(${this.items.length}, minmax(0, 1fr))`;
+      const renderItems = (isBase) => this.items.map((it, idx) =>
+        `<div class="lg-tb-item${isBase ? ' tab' : ''}"${isBase ? ` data-tab="${it.id}" role="tab" aria-selected="${it.id === this.activeId}" aria-label="${it.label}"` : ''}>` +
+          `<span class="lg-tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${it.icon}</svg></span>` +
+          `<span class="lg-tb-lbl">${it.label}</span>` +
+        `</div>`
+      ).join('');
+
+      bar.classList.add('lg-tb');
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', 'Bölümler');
+      bar.setAttribute('tabindex', '0');
+      bar.dataset.ready = 'lg';
+      bar.innerHTML =
+        `<div class="lg-tb-bg" aria-hidden="true"><div class="lg-tb-rim"></div></div>` +
+        `<div class="lg-tb-base"><div class="lg-tb-grid" style="grid-template-columns:${cols}">${renderItems(true)}</div></div>` +
+        `<div class="lg-tb-lens" aria-hidden="true">` +
+          `<div class="lg-tb-rest"></div>` +
+          `<div class="lg-tb-blue"><div class="lg-tb-grid" style="grid-template-columns:${cols}">${renderItems(false)}</div></div>` +
+          `<div class="lg-tb-shell"><div class="lg-tb-shell-spec"></div><div class="lg-tb-shell-chroma"></div></div>` +
+        `</div>`;
+
+      this.baseLayer = bar.querySelector('.lg-tb-base');
+      this.lens = bar.querySelector('.lg-tb-lens');
+      this.restFill = bar.querySelector('.lg-tb-rest');
+      this.glassShell = bar.querySelector('.lg-tb-shell');
+      this.blueLayer = bar.querySelector('.lg-tb-blue');
+
+      const addBtn = document.getElementById('dock-add');
+      if(addBtn && !addBtn.innerHTML.trim() && typeof C !== 'undefined' && C.ic){
+        addBtn.innerHTML = C.ic('plus');
+      }
+
+      if(!this.mounted){
+        this.mounted = true;
+        bar.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+        bar.addEventListener('pointermove', (e) => this.onPointerMove(e));
+        bar.addEventListener('pointerup', () => this.onPointerUp());
+        bar.addEventListener('pointercancel', () => this.onPointerUp());
+        bar.addEventListener('keydown', (e) => this.onKeyDown(e));
+        bar.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        if(typeof ResizeObserver !== 'undefined'){
+          this.ro = new ResizeObserver(() => this.syncLayout());
+          this.ro.observe(bar);
+        }
+        window.addEventListener('resize', () => this.syncLayout(), { passive: true });
+      }
+
+      this.updateAria();
+      requestAnimationFrame(() => this.syncLayout());
+    }
+  };
+
+  /* Hand off #tabbar exclusively to CzLiquidTabBar (keep Lens for .seg) */
+  if(typeof Lens !== 'undefined' && Lens.start){
+    const _lensStart = Lens.start.bind(Lens);
+    Lens.start = function(c, e){
+      if(c && c.id === 'tabbar') return;
+      return _lensStart(c, e);
+    };
+  }
+
+  /* Hook App.renderTabbar & App.go so programmatic tab changes animate the lens */
+  if(typeof App !== 'undefined'){
+    App.renderTabbar = function(){
+      if(!CzLiquidTabBar.mounted || !document.querySelector('#tabbar .lg-tb-lens')){
+        CzLiquidTabBar.mount();
+      } else {
+        CzLiquidTabBar.syncTo(UI.tab, false);
+      }
+    };
+    const _origGo = App.go.bind(App);
+    App.go = function(tab, sub){
+      const res = _origGo(tab, sub);
+      try{ CzLiquidTabBar.syncTo(UI.tab, true); }catch(e){}
+      return res;
+    };
+  }
+
+  window.CzLiquidTabBar = CzLiquidTabBar;
+  CzLiquidTabBar.mount();
+})();
 </script>
 </body>
 </html>
