@@ -3802,9 +3802,8 @@ html[data-theme=light] #czp-ptr{color:rgba(60,60,67,.6)}
 </style>
 <style id="cz-lg-buttons">
 /* =====================================================================
-   Liquid Glass Button & Tab Bar System
-   Adapted from LiquidGlassTabBar (translucent multi-layer optical glass,
-   symmetric specular rims, lateral chromatic dispersion, spring lens physics)
+   Liquid Glass Button & Tab Bar System (Clean — No Glowing Edge Rims)
+   Smooth translucent glass surfaces, clean hairlines, spring lens physics.
    Works across all designs (Cam / Saf iOS / Apple Wallet) & light/dark themes.
    ===================================================================== */
 
@@ -3813,43 +3812,21 @@ html[data-theme="light"]{
   --lg-accent: var(--primary);
   --lg-accent-ink: var(--primary);
   --lg-pri-fg: #ffffff;
-  --lg-bar-bg: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.50) 55%, rgba(255,255,255,0.58) 100%);
-  --lg-btn-bg: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.52) 55%, rgba(255,255,255,0.62) 100%);
-  --lg-btn-bg-hover: linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.66) 55%, rgba(255,255,255,0.76) 100%);
-  --lg-tile-bg: linear-gradient(180deg, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.44) 55%, rgba(255,255,255,0.54) 100%);
-  --lg-blur: blur(24px) saturate(1.85);
-  --lg-btn-blur: blur(18px) saturate(1.75);
-  --lg-bar-shadow:
-    0 14px 36px -10px rgba(0, 0, 0, 0.28),
-    0 2px 8px rgba(0, 0, 0, 0.10),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.65),
-    0 0 0 1px rgba(0, 0, 0, 0.06);
-  --lg-btn-shadow:
-    0 8px 20px -8px rgba(0, 0, 0, 0.22),
-    0 1.5px 5px rgba(0, 0, 0, 0.08),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.66),
-    0 0 0 1px rgba(0, 0, 0, 0.06);
-  --lg-btn-shadow-hover:
-    0 12px 26px -8px rgba(0, 0, 0, 0.26),
-    0 2px 8px rgba(0, 0, 0, 0.10),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.82),
-    0 0 0 1px rgba(0, 0, 0, 0.07);
-  --lg-rim: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.30) 50%, rgba(255,255,255,0.88) 100%);
-  --lg-chroma: linear-gradient(90deg, rgba(56,189,248,0.55) 0%, transparent 18%, transparent 82%, rgba(251,146,60,0.45) 100%);
+  --lg-bar-bg: rgba(255, 255, 255, 0.72);
+  --lg-btn-bg: rgba(255, 255, 255, 0.74);
+  --lg-btn-bg-hover: rgba(255, 255, 255, 0.88);
+  --lg-tile-bg: rgba(255, 255, 255, 0.66);
+  --lg-blur: blur(24px) saturate(1.8);
+  --lg-btn-blur: blur(18px) saturate(1.65);
+  --lg-bar-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --lg-btn-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --lg-btn-shadow-hover: 0 8px 20px -8px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.10);
   --lg-rest-bg: rgba(0, 0, 0, 0.068);
-  --lg-rest-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
-  --lg-shell-bg: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.12) 86%, rgba(255,255,255,0.24) 100%);
-  --lg-shell-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.16),
-    0 0 0 0.75px rgba(0, 0, 0, 0.08),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.82),
-    inset 0 0 10px rgba(255, 255, 255, 0.14);
+  --lg-rest-shadow: none;
+  --lg-shell-bg: rgba(255, 255, 255, 0.42);
+  --lg-shell-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
   --lg-tab-base-ink: #09090b;
-  --lg-danger-bg: linear-gradient(180deg, rgba(255,59,48,0.16) 0%, rgba(255,59,48,0.09) 55%, rgba(255,59,48,0.14) 100%);
+  --lg-danger-bg: rgba(255, 59, 48, 0.13);
   --lg-danger-ink: #d70015;
 }
 
@@ -3862,41 +3839,19 @@ html[data-theme="dark"]{
   --lg-accent: var(--primary);
   --lg-accent-ink: var(--primary);
   --lg-pri-fg: var(--primary-foreground);
-  --lg-bar-bg: linear-gradient(180deg, rgba(44,44,50,0.68) 0%, rgba(24,24,28,0.54) 55%, rgba(34,34,40,0.62) 100%);
-  --lg-btn-bg: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.07) 55%, rgba(255,255,255,0.11) 100%);
-  --lg-btn-bg-hover: linear-gradient(180deg, rgba(255,255,255,0.23) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.17) 100%);
-  --lg-tile-bg: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.08) 100%);
-  --lg-bar-shadow:
-    0 14px 36px -10px rgba(0, 0, 0, 0.70),
-    0 2px 10px rgba(0, 0, 0, 0.36),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.34),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.16),
-    0 0 0 1px rgba(255, 255, 255, 0.11);
-  --lg-btn-shadow:
-    0 8px 22px -8px rgba(0, 0, 0, 0.56),
-    0 1.5px 5px rgba(0, 0, 0, 0.26),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.30),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.14),
-    0 0 0 1px rgba(255, 255, 255, 0.10);
-  --lg-btn-shadow-hover:
-    0 12px 28px -8px rgba(0, 0, 0, 0.66),
-    0 2px 8px rgba(0, 0, 0, 0.32),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.46),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.24),
-    0 0 0 1px rgba(255, 255, 255, 0.16);
-  --lg-rim: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.40) 100%);
-  --lg-chroma: linear-gradient(90deg, rgba(56,189,248,0.62) 0%, transparent 20%, transparent 80%, rgba(251,146,60,0.52) 100%);
+  --lg-bar-bg: rgba(30, 30, 34, 0.72);
+  --lg-btn-bg: rgba(255, 255, 255, 0.09);
+  --lg-btn-bg-hover: rgba(255, 255, 255, 0.15);
+  --lg-tile-bg: rgba(255, 255, 255, 0.07);
+  --lg-bar-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65), 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  --lg-btn-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+  --lg-btn-shadow-hover: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
   --lg-rest-bg: rgba(255, 255, 255, 0.11);
-  --lg-rest-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
-  --lg-shell-bg: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.12) 86%, rgba(255,255,255,0.22) 100%);
-  --lg-shell-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.48),
-    0 0 0 0.75px rgba(255, 255, 255, 0.16),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.38),
-    inset 0 0 12px rgba(255, 255, 255, 0.10);
+  --lg-rest-shadow: none;
+  --lg-shell-bg: rgba(255, 255, 255, 0.14);
+  --lg-shell-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.48), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
   --lg-tab-base-ink: rgba(255, 255, 255, 0.88);
-  --lg-danger-bg: linear-gradient(180deg, rgba(255,69,58,0.22) 0%, rgba(255,69,58,0.11) 55%, rgba(255,69,58,0.17) 100%);
+  --lg-danger-bg: rgba(255, 69, 58, 0.16);
   --lg-danger-ink: #ff6961;
 }
 
@@ -3908,7 +3863,7 @@ html.ds-wallet[data-theme="dark"]{
 }
 
 /* =====================================================================
-   1. LIQUID GLASS TAB BAR (#tabbar) — 1:1 Optical & Physics Architecture
+   1. LIQUID GLASS TAB BAR (#tabbar) — Clean Translucent Capsule & Lens
    ===================================================================== */
 html[data-theme] #dock{
   --dock-h: 64px;
@@ -3939,7 +3894,7 @@ html[data-theme] #dock #tabbar.lg-tb{
 }
 html[data-theme] #dock #tabbar.lg-tb:active{ cursor: grabbing; }
 html[data-theme] #dock #tabbar.lg-tb:focus-visible{
-  box-shadow: 0 0 0 2.5px var(--lg-accent-ink) !important;
+  box-shadow: 0 0 0 2px var(--lg-accent-ink) !important;
 }
 html[data-theme] #dock #tabbar.lg-tb::before,
 html[data-theme] #dock #tabbar.lg-tb::after{
@@ -3958,17 +3913,10 @@ html[data-theme] #dock #tabbar.lg-tb::after{
   backdrop-filter: var(--lg-blur);
   box-shadow: var(--lg-bar-shadow);
 }
-.lg-tb-rim{
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  opacity: 0.55;
-  padding: 1.5px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.lg-tb-rim,
+.lg-tb-shell-spec,
+.lg-tb-shell-chroma{
+  display: none !important;
 }
 
 .lg-tb-base{
@@ -4071,31 +4019,10 @@ html[data-theme] #dock #tabbar.lg-tb::after{
   border-radius: 9999px;
   opacity: 0;
   pointer-events: none;
-  -webkit-backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.04);
-  backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.04);
+  -webkit-backdrop-filter: saturate(1.5) brightness(1.03);
+  backdrop-filter: saturate(1.5) brightness(1.03);
   background: var(--lg-shell-bg);
   box-shadow: var(--lg-shell-shadow);
-}
-.lg-tb-shell-spec{
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  padding: 1.5px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.lg-tb-shell-chroma{
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  opacity: 0.65;
-  padding: 2px;
-  background: var(--lg-chroma);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
 }
 
 /* =====================================================================
@@ -4115,50 +4042,20 @@ html[data-theme] #dock #dock-add{
   color: var(--lg-accent-ink) !important;
   transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, width 0.42s var(--spring), height 0.42s var(--spring) !important;
 }
-html[data-theme] #dock #dock-add::before{
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  padding: 1.5px !important;
-  background: var(--lg-rim) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask-composite: exclude !important;
-  box-shadow: none !important;
-  opacity: 0.72;
-  pointer-events: none;
-  z-index: 1;
-}
+html[data-theme] #dock #dock-add::before,
 html[data-theme] #dock #dock-add::after{
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  padding: 2px !important;
-  background: var(--lg-chroma) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask-composite: exclude !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-  opacity: 0.35;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-  z-index: 1;
+  content: none !important;
+  display: none !important;
 }
 @media (hover: hover){
   html[data-theme] #dock #dock-add:hover{
     transform: scale(1.07);
     box-shadow: var(--lg-btn-shadow-hover) !important;
   }
-  html[data-theme] #dock #dock-add:hover::after{ opacity: 0.85; }
 }
 html[data-theme] #dock #dock-add:active{
   transform: scale(0.93) !important;
 }
-html[data-theme] #dock #dock-add:active::after{ opacity: 0.9; }
 
 html[data-theme].wide .gw-rail{
   background: var(--lg-bar-bg) !important;
@@ -4170,7 +4067,7 @@ html[data-theme].wide .gw-rail{
 }
 
 /* =====================================================================
-   3. SEGMENTED CONTROLS (.seg & .gw-seg) — Liquid Glass Pill Lens
+   3. SEGMENTED CONTROLS (.seg & .gw-seg) — Clean Pill Lens
    ===================================================================== */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg{
   position: relative;
@@ -4183,19 +4080,10 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   border: 0 !important;
   box-shadow: var(--lg-btn-shadow) !important;
 }
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg::before{
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.52;
-  pointer-events: none;
-  z-index: 0;
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg::before,
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg::after{
+  content: none !important;
+  display: none !important;
 }
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg button{
   border-radius: 9999px !important;
@@ -4213,40 +4101,19 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   bottom: 3px !important;
   border-radius: 9999px !important;
   background: var(--lg-rest-bg) !important;
-  box-shadow: var(--lg-rest-shadow), 0 3px 10px -4px rgba(0,0,0,0.18) !important;
+  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.16) !important;
   overflow: hidden;
 }
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg.lens-drag .thumb{
   background: var(--lg-shell-bg) !important;
-  -webkit-backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.05) !important;
-  backdrop-filter: saturate(1.75) contrast(1.05) brightness(1.05) !important;
+  -webkit-backdrop-filter: saturate(1.5) brightness(1.04) !important;
+  backdrop-filter: saturate(1.5) brightness(1.04) !important;
   box-shadow: var(--lg-shell-shadow) !important;
 }
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg .thumb::before{
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.5;
-  pointer-events: none;
-}
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg.lens-drag .thumb::after{
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: var(--lg-chroma);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.72;
-  pointer-events: none;
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg .thumb::before,
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .seg .thumb::after{
+  content: none !important;
+  display: none !important;
 }
 
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .gw-seg{
@@ -4266,11 +4133,11 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) .gw-seg button.on{
   background: var(--lg-rest-bg) !important;
   color: var(--lg-accent-ink) !important;
-  box-shadow: var(--lg-rest-shadow), 0 3px 10px -4px rgba(0,0,0,0.18) !important;
+  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.16) !important;
 }
 
 /* =====================================================================
-   4. ALL STANDARD, PILL, ICON, CHIP, HEADER & SHEET BUTTONS — Liquid Glass
+   4. ALL STANDARD, PILL, ICON, CHIP, HEADER & SHEET BUTTONS — Clean Glass
    ===================================================================== */
 /* Base positioning (only non-absolute buttons get position:relative) */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
@@ -4291,7 +4158,7 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   isolation: isolate;
 }
 
-/* Pill / Circular Liquid Glass Buttons (shared material) */
+/* Pill / Circular Liquid Glass Buttons (clean translucent surface, no glowing rims) */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
   .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
   .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
@@ -4315,7 +4182,7 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   transition: transform 0.36s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.24s ease, background 0.24s ease, color 0.2s ease, opacity 0.2s ease !important;
 }
 
-/* Rounded Squircle Liquid Glass Tiles (.qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p) */
+/* Rounded Squircle Glass Tiles (.qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p) */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p){
   border-radius: 20px !important;
   background: var(--lg-tile-bg) !important;
@@ -4326,7 +4193,7 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   transition: transform 0.36s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.24s ease, background 0.24s ease, color 0.2s ease !important;
 }
 
-/* Symmetric 1.5px Specular Rim (::before) on ALL Liquid Glass Buttons & Tiles */
+/* Explicitly suppress any glowing ::before / ::after edge overlays on all buttons */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
   .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
   .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
@@ -4341,26 +4208,10 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   .section-head button, .gw-title > button,
   .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
   .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
-)::before{
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  padding: 1.5px !important;
-  background: var(--lg-rim) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask-composite: exclude !important;
-  box-shadow: none !important;
-  opacity: 0.68;
-  pointer-events: none !important;
-  z-index: 1;
-}
-
-/* Lateral Chromatic Dispersion Rim (::after) on Liquid Glass Buttons & Tiles */
+)::before,
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
   .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
-  .icon-btn:not(.gw-av-m), .gw-btn, .gw-tb:not(.gw-av), .tx-fbtn,
+  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
   .cal-nav button, .tx-period button,
   .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
   .home-edit button, .w-editbar button,
@@ -4373,22 +4224,8 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
   .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
 )::after{
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  padding: 2px !important;
-  background: var(--lg-chroma) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask-composite: exclude !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-  opacity: 0.24;
-  transition: opacity 0.25s ease;
-  pointer-events: none !important;
-  z-index: 1;
+  content: none !important;
+  display: none !important;
 }
 
 /* Desktop Rail Buttons (.gw-rb): keep ::after strictly for data-tip tooltip! */
@@ -4399,20 +4236,11 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb{
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb:is(.on, .add, :hover){
   background: var(--lg-rest-bg) !important;
   color: var(--lg-accent-ink) !important;
-  box-shadow: var(--lg-rest-shadow), 0 4px 12px -4px rgba(0,0,0,0.22) !important;
+  box-shadow: none !important;
 }
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb:is(.on, .add)::before{
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.65;
-  pointer-events: none;
+html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .gw-rail .gw-rb::before{
+  content: none !important;
+  display: none !important;
 }
 
 /* =====================================================================
@@ -4493,77 +4321,41 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) .cz-fut-h{
   padding: 0 18px;
 }
 
-/* Primary / Active Glowing Liquid Glass Buttons */
+/* Primary / Active Solid Accent Pill Buttons */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
   .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
   .chip.on, .czr-b1, .czrp-b1
 ){
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--lg-accent) 82%, #ffffff) 0%,
-    color-mix(in srgb, var(--lg-accent) 92%, transparent) 52%,
-    color-mix(in srgb, var(--lg-accent) 86%, #000000) 100%
-  ) !important;
+  background: var(--lg-accent) !important;
   color: var(--lg-pri-fg) !important;
-  box-shadow:
-    0 12px 28px -10px color-mix(in srgb, var(--lg-accent) 72%, transparent),
-    0 2px 8px rgba(0, 0, 0, 0.16),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.30),
-    0 0 0 1px color-mix(in srgb, var(--lg-accent) 40%, transparent) !important;
-}
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
-  .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
-  .chip.on, .czr-b1, .czrp-b1
-)::before{
-  opacity: 0.78;
-}
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
-  .btn.primary, .wx-act.pri, .w-editbar button.done, .chat-bar .send, .mic,
-  .chip.on, .czr-b1, .czrp-b1
-)::after{
-  opacity: 0.42;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--lg-accent) 65%, transparent) !important;
 }
 
 /* Active Selected Tiles (.cat-opt.on, .ds-opt.on, .zr-p.on) */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cat-opt.on, .ds-opt.on, .zr-p.on){
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--lg-accent) 22%, rgba(255,255,255,0.22)) 0%,
-    color-mix(in srgb, var(--lg-accent) 14%, rgba(255,255,255,0.08)) 100%
-  ) !important;
-  box-shadow:
-    0 10px 24px -10px color-mix(in srgb, var(--lg-accent) 55%, transparent),
-    inset 0 1.5px 1.5px rgba(255,255,255,0.68),
-    inset 0 -1.5px 2px rgba(255,255,255,0.25),
-    inset 0 0 0 1.5px var(--lg-accent-ink) !important;
+  background: color-mix(in srgb, var(--lg-accent) 16%, var(--lg-tile-bg)) !important;
+  box-shadow: inset 0 0 0 1.5px var(--lg-accent-ink) !important;
 }
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cat-opt.on, .ds-opt.on, .zr-p.on)::after{ opacity: 0.68; }
 
-/* Danger Liquid Glass Buttons */
+/* Danger Pill Buttons */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.btn.danger, .czrc-del, .czy-del, .w-del){
   background: var(--lg-danger-bg) !important;
   color: var(--lg-danger-ink) !important;
-  box-shadow:
-    0 8px 20px -8px rgba(255, 59, 48, 0.28),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
-    0 0 0 1px rgba(255, 69, 58, 0.24) !important;
+  box-shadow: 0 4px 14px -8px rgba(255, 59, 48, 0.24) !important;
 }
 
-/* Avatar icon buttons keep their signature gradient while gaining the glass specular rim */
+/* Avatar icon buttons */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.top-actions .icon-btn.gw-av-m, .gw-tools .gw-tb.gw-av){
   background: linear-gradient(160deg, #0A84FF, #5E5CE6) !important;
   color: #ffffff !important;
-}
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.top-actions .icon-btn.gw-av-m, .gw-tools .gw-tb.gw-av)::after{
-  display: none !important;
+  box-shadow: 0 4px 12px -4px rgba(10, 132, 255, 0.45) !important;
 }
 
-/* Cards overlay buttons (.cc-flip, .czfx-copy, story controls): crisp light-on-dark glass */
+/* Cards overlay buttons (.cc-flip, .czfx-copy, story controls) */
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(.cc-flip, .czfx-copy, .st-x, .czrp-x, .czrp-side, .czr-side){
-  background: linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0.20) 100%) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
+  box-shadow: none !important;
 }
 
 /* Disabled buttons */
@@ -4574,7 +4366,7 @@ html[data-theme] button:disabled{
 }
 
 /* =====================================================================
-   6. TACTILE OPTICAL INTERACTION (Hover Lift + Chromatic Bloom + Spring Press)
+   6. TACTILE SPRING INTERACTION (Smooth Hover Lift & Spring Press)
    ===================================================================== */
 @media (hover: hover){
   html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
@@ -4603,23 +4395,6 @@ html[data-theme] button:disabled{
     transform: translateY(-1px) scale(1.03);
     filter: brightness(1.06);
   }
-  html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
-    .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
-    .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
-    .cal-nav button, .tx-period button,
-    .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
-    .home-edit button, .w-editbar button,
-    .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
-    .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
-    .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
-    .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
-    .mood, .fx-toggle, .gw-reset, .toast-act,
-    .section-head button, .gw-title > button,
-    .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
-    .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
-  ):not(:disabled):hover::after{
-    opacity: 0.78;
-  }
 }
 
 html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
@@ -4640,25 +4415,8 @@ html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, bod
   transform: scale(0.955) !important;
   transition-duration: 0.1s !important;
 }
-html[data-theme]:is(:root, .ds-ios.ios-liquid.lg-svg.ds-wallet) :is(#screen, body) :is(
-  .btn, .mini-btn, .chip, .fchip, .cz-chip, .pts-chip,
-  .icon-btn, .gw-btn, .gw-tb, .tx-fbtn,
-  .cal-nav button, .tx-period button,
-  .sheet-head button:not(:empty), .nb-back, .back, .head-btn,
-  .home-edit button, .w-editbar button,
-  .wx-act, .wx-more, .czh-add, .czy-add, .czy-ask,
-  .cz-fut-h, .cz-prev-m, .pay-more, .cz-scan,
-  .czr-b1, .czr-b2, .czrp-b1, .czrp-b2, .st-share,
-  .czfx-copy, .chat-bar .send, .mic, .key:not(.ghost),
-  .mood, .fx-toggle, .gw-reset, .toast-act,
-  .section-head button, .gw-title > button,
-  .cc-flip, .czrp-x, .czrp-side, .czr-side, .st-x, .w-del, .w-size,
-  .qa, .act, .cat-opt, .scan-btn, .ds-opt, .zr-p
-):not(:disabled):active::after{
-  opacity: 0.90;
-}
 
-/* Focus visible ring matching LiquidGlassTabBar (#007AFF / --lg-accent-ink) */
+/* Focus visible ring */
 html[data-theme] button:focus-visible{
   outline: 2px solid var(--lg-accent-ink);
   outline-offset: 2px;
